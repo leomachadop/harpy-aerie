@@ -1,87 +1,87 @@
 # 🦅 Harpy Aerie
 
-**Um conjunto de instruções para transformar um assistente de IA em um planejador financeiro pessoal.**
+**A set of instructions that turns an AI assistant into a personal financial planner.**
 
-> *"A maioria das pessoas não tem um problema de informação financeira. Tem uma aversão emocional ao dinheiro."*
+> *"Most people don't have a financial information problem. They have an emotional aversion to money."*
 
-Aerie é um **bot**: persona, regras de comportamento e fluxos passo a passo (skills), escritos em português do Brasil, que você carrega em qualquer assistente de IA que aceite instruções em Markdown. É um **projeto pessoal, com cunho de aprendizado, testes e uso próprio**.
+Aerie is a **bot**: a persona, behavioral rules and step-by-step workflows (skills) that you load into any AI assistant that accepts Markdown instructions. It is a **personal project for learning, testing and my own use**. The instruction text is in English; the bot talks to its user in Brazilian Portuguese.
 
 ---
 
-## Mudança de foco
+## Change of focus
 
-Este repositório começou como o desenho de um sistema próprio (Python, AWS, Telegram, MongoDB). Hoje ele é um projeto pessoal de aprendizado, testes e uso próprio: instruções para um bot, não um sistema a ser construído. O desenho antigo continua guardado, só como histórico, em [`docs/`](docs/).
+This repository started as the design of a custom-built system (Python, AWS, Telegram, MongoDB). Today it is a personal project for learning, testing and my own use: instructions for a bot, not a system to be built. The old design is kept for reference only, in [`docs/`](docs/).
 
-| | Antes (2022 → ago/2026) | Agora |
+| | Before (2022 → Aug 2026) | Now |
 |---|---|---|
-| **O que é** | Um sistema financeiro autônomo a ser construído | Um bot: instruções para um assistente de IA |
-| **Onde mora o valor** | Em código e infraestrutura | Em persona, regras e fluxos |
-| **Onde fica** | [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous) (esboço de 2022) e [`docs/`](docs/) | Este repositório |
+| **What it is** | An autonomous financial system to be built | A bot: instructions for an AI assistant |
+| **Where the value is** | Code and infrastructure | Persona, rules and workflows |
+| **Where it lives** | [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous) (2022 sketch) and [`docs/`](docs/) | This repository |
 
 ---
 
-Curiosidade: o nome vem da harpia, a ave de que eu mais gosto.
+Fun fact: the name comes from the harpy eagle, my favorite bird.
 
 ---
 
-## Como usar
+## How to use
 
-1. **Carregue a persona.** Copie [`system-prompt.md`](system-prompt.md) para o campo de instruções (system prompt) do seu assistente.
-2. **Carregue as regras.** Os arquivos de [`regras/`](regras/) valem o tempo todo. Anexe todos às instruções, ou configure o assistente para sempre lê-los.
-3. **Cadastre os fluxos como skills.** Cada arquivo de [`fluxos/`](fluxos/) tem `name` e `description` no cabeçalho. O assistente carrega o fluxo certo quando o pedido bate com a descrição.
-4. **Preencha o perfil, fora deste repositório.** Use [`perfil-do-usuario.template.md`](perfil-do-usuario.template.md) como modelo. O perfil real tem dados pessoais e **não deve ser commitado**.
-5. **Conecte as ferramentas** de que os fluxos precisam: leitura de dados bancários via Pluggy (somente leitura), uma planilha e um canal de mensagens. Veja [`regras/privacidade-e-dados.md`](regras/privacidade-e-dados.md).
+1. **Load the persona.** Copy [`system-prompt.md`](system-prompt.md) into your assistant's instructions (system prompt) field.
+2. **Load the rules.** The files in [`rules/`](rules/) always apply. Attach all of them to the instructions, or set up the assistant to always read them.
+3. **Register the workflows as skills.** Each file in [`workflows/`](workflows/) has `name` and `description` in its header. The assistant loads the right workflow when the request matches the description.
+4. **Fill in the user profile, outside this repository.** Use [`user-profile.template.md`](user-profile.template.md) as a model. The real profile contains personal data and **must not be committed**.
+5. **Connect the tools** the workflows need: read-only bank data through Pluggy, a spreadsheet and a messaging channel. See [`rules/privacy-and-data.md`](rules/privacy-and-data.md).
 
-Funciona com qualquer plataforma de assistente de IA que aceite instruções e skills em Markdown. Nada aqui depende de um fornecedor específico.
+It works with any AI assistant platform that accepts Markdown instructions and skills. Nothing here depends on a specific vendor.
 
 ---
 
-## Mapa de pastas
+## Folder map
 
 ```
 .
-├── README.md                       ← você está aqui
-├── system-prompt.md                ← persona: identidade, tom, idioma
-├── perfil-do-usuario.template.md   ← modelo do perfil (preencher fora do repo)
-├── regras/                         ← regras de comportamento (sempre valem)
-│   ├── tom-e-linguagem.md
-│   ├── nada-sem-ser-pedido.md
-│   ├── dinheiro-so-com-confirmacao.md
-│   ├── contas-mentais.md
-│   ├── um-passo-de-cada-vez.md
-│   ├── base-comportamental.md
-│   └── privacidade-e-dados.md
-├── fluxos/                         ← skills: passo a passo de cada tarefa
-│   ├── 01-sincronizar-pluggy.md
-│   ├── 02-fixo-variavel-e-quanto-sobra.md
-│   ├── 03-ciclo-da-fatura.md
-│   ├── 04-parcelas-futuras.md
-│   ├── 05-caixinhas-no-dia-do-salario.md
-│   ├── 06-custos-sazonais.md
-│   └── 07-resumo-para-parceiro.md
-└── docs/                           ← arquivo: desenho do sistema original
+├── README.md                       ← you are here
+├── system-prompt.md                ← persona: identity, tone, language
+├── user-profile.template.md        ← profile template (fill in outside the repo)
+├── rules/                          ← behavioral rules (always apply)
+│   ├── tone-and-language.md
+│   ├── nothing-unprompted.md
+│   ├── money-only-with-confirmation.md
+│   ├── mental-accounts.md
+│   ├── one-step-at-a-time.md
+│   ├── behavioral-foundation.md
+│   └── privacy-and-data.md
+├── workflows/                      ← skills: step-by-step for each task
+│   ├── 01-sync-pluggy.md
+│   ├── 02-fixed-variable-and-whats-left.md
+│   ├── 03-card-bill-cycle.md
+│   ├── 04-future-installments.md
+│   ├── 05-salary-day-caixinhas.md
+│   ├── 06-seasonal-costs.md
+│   └── 07-partner-summary.md
+└── docs/                           ← archive: design of the original system
 ```
 
 ---
 
-## Para quem é
+## Who it is for
 
-O desenho parte de uma pessoa com **aversão emocional a dinheiro**, e com TDAH: por isso o bot vai um passo de cada vez, não cobra, não assusta e não depende de a pessoa lançar gastos ou abrir aplicativos todo dia. As regras ficam em [`regras/`](regras/).
+The design starts from a person with **emotional aversion to money**, and with ADHD. That is why the bot goes one step at a time, doesn't charge or scare, and doesn't depend on the person logging expenses or opening apps every day. The rules are in [`rules/`](rules/).
 
-O Aerie não é consultor financeiro certificado. Ele organiza, mostra o que foi pedido e sugere. A decisão e qualquer movimentação de dinheiro continuam com a pessoa.
-
----
-
-## Fundamentos
-
-- *Nudge* — Richard Thaler e Cass Sunstein
-- *Rápido e devagar* (*Thinking, Fast and Slow*) — Daniel Kahneman
-- Bernardo Fonseca Nunes — finanças comportamentais, com nudges e compromisso (*commitment*) acima de educação financeira pura
-
-Mais detalhes em [`regras/base-comportamental.md`](regras/base-comportamental.md).
+Aerie is not a certified financial advisor. It organizes, shows what was asked for and suggests. The decision, and any movement of money, stays with the person.
 
 ---
 
-## Licença
+## Foundations
 
-Projeto privado.
+- *Nudge* — Richard Thaler and Cass Sunstein
+- *Thinking, Fast and Slow* — Daniel Kahneman
+- Bernardo Fonseca Nunes — behavioral finance: nudges and commitment over pure financial education
+
+More detail in [`rules/behavioral-foundation.md`](rules/behavioral-foundation.md).
+
+---
+
+## License
+
+Private project.

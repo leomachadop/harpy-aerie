@@ -1,15 +1,15 @@
-# Arquivo: desenho do sistema original
+# Archive: design of the original system
 
-> 🗄️ **Histórico.** Esta pasta guarda o desenho original do Harpy Aerie como um **sistema próprio** (Python, MongoDB, AWS, Telegram), escrito em inglês em agosto de 2026.
+> 🗄️ **History.** This folder holds the original design of Harpy Aerie as a **custom-built system** (Python, MongoDB, AWS, Telegram), written in English in August 2026.
 >
-> O foco do projeto mudou: o Aerie agora é um projeto pessoal de aprendizado, testes e uso próprio, ou seja, um conjunto de instruções para um bot. As instruções vivas estão na [raiz do repositório](../README.md).
+> The project's focus has changed: Aerie is now a personal project for learning, testing and my own use — a set of instructions for a bot. The current instructions are in the [repository root](../README.md).
 
-Os documentos abaixo não foram alterados e ficam aqui como referência de ideias e decisões.
+The documents below were not changed and remain here as a reference for ideas and decisions.
 
-- [Visão e fundamento comportamental](vision.md) — a base comportamental foi aproveitada em [`regras/`](../regras/).
-- [Visão geral da arquitetura](architecture/overview.md)
-- Módulos: [PFM](modules/pfm.md) · [OPS](modules/ops.md) · [FPL](modules/fpl.md) — as ideias de captura/categorização e o planejador inspiraram os [fluxos](../fluxos/).
-- [Modelo de dados](data-model.md)
-- [Infraestrutura](infrastructure.md)
+- [Vision & Behavioral Foundation](vision.md) — the behavioral foundation was reused in [`rules/`](../rules/).
+- [Architecture Overview](architecture/overview.md)
+- Modules: [PFM](modules/pfm.md) · [OPS](modules/ops.md) · [FPL](modules/fpl.md) — the capture/categorization ideas and the planner inspired the [workflows](../workflows/).
+- [Data Model](data-model.md)
+- [Infrastructure](infrastructure.md)
 
-Antecessor: [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous), esboço de 2022.
+Predecessor: [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous), 2022 sketch.
