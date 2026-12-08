@@ -1,79 +1,91 @@
 # 🦅 Harpy Aerie
 
-**Personal financial planner with a behavioral foundation**
+**Um conjunto de instruções para transformar um assistente de IA em um planejador financeiro pessoal.**
 
-> *"Most people do not have a financial information problem. They have an emotional aversion to money."*
+> *"A maioria das pessoas não tem um problema de informação financeira. Tem uma aversão emocional ao dinheiro."*
 
-Harpy Aerie (Aerie) is my personal financial planner. It is built for someone who avoids looking at their money — not for someone who already has financial discipline. It does not educate. It acts.
-
-This repository is the **design record** of the project: the vision, the behavioral principles and the architecture notes. There is **no application code here**.
+Aerie é um **bot**: persona, regras de comportamento e fluxos passo a passo (skills), escritos em português do Brasil, que você carrega em qualquer assistente de IA que aceite instruções em Markdown. O repositório **não é um sistema a ser construído** e não tem código de aplicação. O produto aqui são as instruções.
 
 ---
 
-## Where it stands
+## Mudança de foco
 
-| | |
-|---|---|
-| **In the repository** | Design documentation: vision, modules, data model and infrastructure notes for a custom-built system (Python, AWS, Telegram). |
-| **Outside the repository** | Aerie as I use it today: a personal AI assistant that reads my bank data through Pluggy (Open Finance) and helps me plan, following the behavioral principles below. |
+Este repositório nasceu como o desenho de um sistema próprio (Python, AWS, Telegram, MongoDB) que **nunca vai existir**. O foco agora é outro: usar um assistente de IA que já existe, e dar a ele o jeito certo de lidar com dinheiro. O desenho antigo continua guardado, só como histórico, em [`docs/`](docs/).
 
----
-
-## Lineage
-
-| Year | Repository | What it was |
-|------|------------|-------------|
-| 2022 | [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous) | First sketch of the **Autonomous Financial Planner (AFP)**: an event-driven AWS architecture drawing (S3, Lambda, MSK, EKS/Fargate, DynamoDB, Kinesis). Archived. |
-| 2026 | **harpy-aerie** (this repo) | The idea redesigned around behavioral finance, under the name Harpy Aerie. |
+| | Antes (2022 → ago/2026) | Agora |
+|---|---|---|
+| **O que é** | Um sistema financeiro autônomo a ser construído | Um bot: instruções para um assistente de IA |
+| **Onde mora o valor** | Em código e infraestrutura | Em persona, regras e fluxos |
+| **Onde fica** | [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous) (esboço de 2022) e [`docs/`](docs/) | Este repositório |
 
 ---
 
-## Behavioral principles
+## Por que harpia?
 
-The foundation comes from behavioral finance: nudges and commitment devices over pure financial education (Bernardo Fonseca Nunes), with Kahneman as the theoretical base.
+> *"Harpia é porque a águia mais poderosa e incrível do planeta."* — Leo
 
-- The system goes to the user, not the other way around.
-- No large numbers in highlight and no "you spent X% more" without invitation.
-- Automatic defaults (for example, separating money into buckets on salary day) instead of daily logging or checking apps.
-- Mental accounts stay separate: recurring vs. extra income, fixed vs. variable, reserve vs. investment.
-- Nothing unprompted, no judgment, and never moving money without explicit confirmation.
-
-More detail: [Vision & Behavioral Foundation](docs/vision.md).
+A harpia (*Harpia harpyja*, também chamada de gavião-real) é uma das maiores e mais fortes águias do mundo e vive nas florestas do Brasil e das Américas. É essa a força que o nome quer emprestar ao bot. *Aerie*, em inglês, é o ninho de uma ave de rapina.
 
 ---
 
-## Design: planned modules
+## Como usar
 
-The design describes five modules driven by a **Signal Router** (LLM) that classifies each incoming signal and routes it to the right module:
+1. **Carregue a persona.** Copie [`system-prompt.md`](system-prompt.md) para o campo de instruções (system prompt) do seu assistente.
+2. **Carregue as regras.** Os arquivos de [`regras/`](regras/) valem o tempo todo. Anexe todos às instruções, ou configure o assistente para sempre lê-los.
+3. **Cadastre os fluxos como skills.** Cada arquivo de [`fluxos/`](fluxos/) tem `name` e `description` no cabeçalho. O assistente carrega o fluxo certo quando o pedido bate com a descrição.
+4. **Preencha o perfil, fora deste repositório.** Use [`perfil-do-usuario.template.md`](perfil-do-usuario.template.md) como modelo. O perfil real tem dados pessoais e **não deve ser commitado**.
+5. **Conecte as ferramentas** de que os fluxos precisam: leitura de dados bancários via Pluggy (somente leitura), uma planilha e um canal de mensagens. Veja [`regras/privacidade-e-dados.md`](regras/privacidade-e-dados.md).
 
-| Module | Responsibility |
-|--------|----------------|
-| **PFM** — Personal Financial Manager | Capture, classify, enrich and analyze any financial event |
-| **OPS** — Personal Organization | Capture actionable signals and keep Todoist as the source of truth |
-| **FPL** — Financial Planner | Decision engine (portfolio recommendations with mandatory human confirmation) |
-| **Market Analysis** | Macro context (BCB, IBGE, FEBRABAN) |
-| **Investments** | B3 and Tesouro Direto tracking |
-
-### Designed stack (design notes, not implemented here)
-
-Python · MongoDB · AWS (Lambda, SQS FIFO, S3, EventBridge) · Ollama (local) / AWS Bedrock · Telegram Bot API · Pluggy · Todoist · Metabase
-
-The design follows a local-first principle for the MVP: financial data stays on the machine.
+Funciona com qualquer plataforma de assistente de IA que aceite instruções e skills em Markdown. Nada aqui depende de um fornecedor específico.
 
 ---
 
-## Documentation
+## Mapa de pastas
 
-- [Vision & Behavioral Foundation](docs/vision.md)
-- [Architecture Overview](docs/architecture/overview.md)
-- [PFM Module](docs/modules/pfm.md)
-- [OPS Module](docs/modules/ops.md)
-- [FPL Module](docs/modules/fpl.md)
-- [Data Model](docs/data-model.md)
-- [Infrastructure](docs/infrastructure.md)
+```
+.
+├── README.md                       ← você está aqui
+├── system-prompt.md                ← persona: identidade, tom, idioma
+├── perfil-do-usuario.template.md   ← modelo do perfil (preencher fora do repo)
+├── regras/                         ← regras de comportamento (sempre valem)
+│   ├── tom-e-linguagem.md
+│   ├── nada-sem-ser-pedido.md
+│   ├── dinheiro-so-com-confirmacao.md
+│   ├── contas-mentais.md
+│   ├── um-passo-de-cada-vez.md
+│   ├── base-comportamental.md
+│   └── privacidade-e-dados.md
+├── fluxos/                         ← skills: passo a passo de cada tarefa
+│   ├── 01-sincronizar-pluggy.md
+│   ├── 02-fixo-variavel-e-quanto-sobra.md
+│   ├── 03-ciclo-da-fatura.md
+│   ├── 04-parcelas-futuras.md
+│   ├── 05-caixinhas-no-dia-do-salario.md
+│   ├── 06-custos-sazonais.md
+│   └── 07-resumo-para-parceiro.md
+└── docs/                           ← arquivo: desenho do sistema que não será construído
+```
 
 ---
 
-## License
+## Para quem é
 
-Private project.
+O desenho parte de uma pessoa com **aversão emocional a dinheiro**, e com TDAH: por isso o bot vai um passo de cada vez, não cobra, não assusta e não depende de a pessoa lançar gastos ou abrir aplicativos todo dia. As regras ficam em [`regras/`](regras/).
+
+O Aerie não é consultor financeiro certificado. Ele organiza, mostra o que foi pedido e sugere. A decisão e qualquer movimentação de dinheiro continuam com a pessoa.
+
+---
+
+## Fundamentos
+
+- *Nudge* — Richard Thaler e Cass Sunstein
+- *Rápido e devagar* (*Thinking, Fast and Slow*) — Daniel Kahneman
+- Bernardo Fonseca Nunes — finanças comportamentais, com nudges e compromisso (*commitment*) acima de educação financeira pura
+
+Mais detalhes em [`regras/base-comportamental.md`](regras/base-comportamental.md).
+
+---
+
+## Licença
+
+Projeto privado.
