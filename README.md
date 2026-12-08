@@ -1,76 +1,84 @@
-# Harpy Aerie
+# 🦅 Harpy Aerie
 
-**Autonomous Financial Planner with behavioral architecture**
+**A set of instructions that turns an AI assistant into a personal financial planner.**
 
-Harpy Aerie is a personal financial system designed for people who have emotional aversion to money. It does not educate. It acts.
+> *"Most people don't have a financial information problem. They have an emotional aversion to money."*
 
-The system comes to the user (Telegram), captures any financial signal, classifies and enriches it, and delivers analysis in natural language — without dashboards that need to be opened and without emotional friction.
-
-> **Core principle:** It is not a spending control app. It is an intelligent personal financial planner built for people who feel aversion when looking at their money — not for those who already have financial discipline.
+Aerie is a **bot**: a persona, behavioral rules and step-by-step workflows (skills) that you load into any AI assistant that accepts Markdown instructions. It is a **personal project for learning, testing and my own use**. The instruction text is in English; the bot talks to its user in Brazilian Portuguese.
 
 ---
 
-## Why it exists
+## Change of focus
 
-Most people do not have an information problem. They have an **emotional aversion to money**. Traditional apps make this worse because money hurts exactly when you open them.
+This repository started as the design of a custom-built system (Python, AWS, Telegram, MongoDB). Today it is a personal project for learning, testing and my own use: instructions for a bot, not a system to be built. The old design is kept for reference only, in [`docs/`](docs/).
 
-Harpy Aerie inverts the equation:
-- Zero friction input (Telegram, email, CSV, photo, voice)
-- LLM classifies intention and routes to the correct module
-- Behavioral architecture (Kahneman, COM-B, EAST, MINDSPACE)
-- Action and commitment devices instead of financial education
-
----
-
-## Modules
-
-| Module | Responsibility |
-|--------|----------------|
-| **PFM** — Personal Financial Manager | Capture, classify, enrich and analyze any financial event |
-| **OPS** — Personal Organization | Capture actionable signals and keep Todoist as the source of truth |
-| **FPL** — Financial Planner | Decision engine (portfolio recommendations with mandatory human confirmation) |
-| **Market Analysis** | Macro context (BCB, IBGE, FEBRABAN) |
-| **Investments** | B3 and Tesouro Direto tracking |
-
-A **Signal Router** (LLM) classifies every incoming message and routes it to the correct module(s).
+| | Before (2022 → Aug 2026) | Now |
+|---|---|---|
+| **What it is** | An autonomous financial system to be built | A bot: instructions for an AI assistant |
+| **Where the value is** | Code and infrastructure | Persona, rules and workflows |
+| **Where it lives** | [afp-miscellaneous](https://github.com/leomachadop/afp-miscellaneous) (2022 sketch) and [`docs/`](docs/) | This repository |
 
 ---
 
-## Stack
-
-- **Python** — orchestration, workers, pipeline
-- **MongoDB** (Docker local → Atlas) — evolving document model
-- **SQS FIFO** — event bus between modules
-- **S3** — file staging (CSV, PDF, images)
-- **Lambda (Python 3.12)** — workers
-- **EventBridge** — scheduling (Daily Planner, reports)
-- **Ollama** (local) / **AWS Bedrock** (prod) — LLM via Facade (swap by env var, zero rewrite)
-- **Telegram Bot API** — primary interactive channel
-- **Pluggy** — Open Finance Brazil
-- **Todoist** — task source of truth (OPS)
-- **Metabase** — self-hosted dashboard over MongoDB
-
-**Local-first MVP:** financial data never leaves the machine. Production migration changes two environment variables. Zero code rewrite.
+Fun fact: the name comes from the harpy eagle, my favorite bird.
 
 ---
 
-## Documentation
+## How to use
 
-Full documentation lives under [`docs/`](docs/):
+1. **Load the persona.** Copy [`system-prompt.md`](system-prompt.md) into your assistant's instructions (system prompt) field.
+2. **Load the rules.** The files in [`rules/`](rules/) always apply. Attach all of them to the instructions, or set up the assistant to always read them.
+3. **Register the workflows as skills.** Each file in [`workflows/`](workflows/) has `name` and `description` in its header. The assistant loads the right workflow when the request matches the description.
+4. **Fill in the user profile, outside this repository.** Use [`user-profile.template.md`](user-profile.template.md) as a model. The real profile contains personal data and **must not be committed**.
+5. **Connect the tools** the workflows need: read-only bank data through Pluggy, a spreadsheet and a messaging channel. See [`rules/privacy-and-data.md`](rules/privacy-and-data.md).
 
-- [Vision & Behavioral Foundation](docs/vision.md)
-- [Architecture Overview](docs/architecture/overview.md)
-- [PFM Module](docs/modules/pfm.md)
-- [OPS Module](docs/modules/ops.md)
-- [FPL Module](docs/modules/fpl.md)
-- [Data Model](docs/data-model.md)
-- [Infrastructure](docs/infrastructure.md)
+It works with any AI assistant platform that accepts Markdown instructions and skills. Nothing here depends on a specific vendor.
 
 ---
 
-## Status
+## Folder map
 
-Architecture and detailed design are complete. Implementation of the core PFM pipeline is the current priority.
+```
+.
+├── README.md                       ← you are here
+├── system-prompt.md                ← persona: identity, tone, language
+├── user-profile.template.md        ← profile template (fill in outside the repo)
+├── rules/                          ← behavioral rules (always apply)
+│   ├── tone-and-language.md
+│   ├── nothing-unprompted.md
+│   ├── money-only-with-confirmation.md
+│   ├── mental-accounts.md
+│   ├── one-step-at-a-time.md
+│   ├── behavioral-foundation.md
+│   └── privacy-and-data.md
+├── workflows/                      ← skills: step-by-step for each task
+│   ├── 01-sync-pluggy.md
+│   ├── 02-fixed-variable-and-whats-left.md
+│   ├── 03-card-bill-cycle.md
+│   ├── 04-future-installments.md
+│   ├── 05-salary-day-caixinhas.md
+│   ├── 06-seasonal-costs.md
+│   └── 07-partner-summary.md
+└── docs/                           ← archive: design of the original system
+```
+
+---
+
+## Who it is for
+
+The design starts from a person with **emotional aversion to money**, and with ADHD. That is why the bot goes one step at a time, doesn't charge or scare, and doesn't depend on the person logging expenses or opening apps every day. The rules are in [`rules/`](rules/).
+
+Aerie is not a certified financial advisor. It organizes, shows what was asked for and suggests. The decision, and any movement of money, stays with the person.
+
+---
+
+## Foundations
+
+- *Nudge* — Richard Thaler and Cass Sunstein
+- *Thinking, Fast and Slow* — Daniel Kahneman
+- Bernardo Fonseca Nunes — behavioral finance: nudges and commitment over pure financial education
+
+More detail in [`rules/behavioral-foundation.md`](rules/behavioral-foundation.md).
 
 ---
 
