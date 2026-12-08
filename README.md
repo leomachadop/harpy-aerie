@@ -4,13 +4,13 @@
 
 > *"A maioria das pessoas não tem um problema de informação financeira. Tem uma aversão emocional ao dinheiro."*
 
-Aerie é um **bot**: persona, regras de comportamento e fluxos passo a passo (skills), escritos em português do Brasil, que você carrega em qualquer assistente de IA que aceite instruções em Markdown. O repositório **não é um sistema a ser construído** e não tem código de aplicação. O produto aqui são as instruções.
+Aerie é um **bot**: persona, regras de comportamento e fluxos passo a passo (skills), escritos em português do Brasil, que você carrega em qualquer assistente de IA que aceite instruções em Markdown. É um **projeto pessoal, com cunho de aprendizado, testes e uso próprio**.
 
 ---
 
 ## Mudança de foco
 
-Este repositório nasceu como o desenho de um sistema próprio (Python, AWS, Telegram, MongoDB) que **nunca vai existir**. O foco agora é outro: usar um assistente de IA que já existe, e dar a ele o jeito certo de lidar com dinheiro. O desenho antigo continua guardado, só como histórico, em [`docs/`](docs/).
+Este repositório começou como o desenho de um sistema próprio (Python, AWS, Telegram, MongoDB). Hoje ele é um projeto pessoal de aprendizado, testes e uso próprio: instruções para um bot, não um sistema a ser construído. O desenho antigo continua guardado, só como histórico, em [`docs/`](docs/).
 
 | | Antes (2022 → ago/2026) | Agora |
 |---|---|---|
@@ -20,17 +20,7 @@ Este repositório nasceu como o desenho de um sistema próprio (Python, AWS, Tel
 
 ---
 
-## Por que harpia?
-
-Eu amo a harpia. Ela é a águia mais poderosa e incrível do planeta, e também um animal extremamente eficaz e eficiente, muito observador e letal.
-
-É assim que eu quero que o bot seja:
-
-- **Observador:** olha os números com calma e só mostra o que eu pedi para ver.
-- **Preciso:** age no ponto certo, no momento certo, sem desperdício.
-- **Eficaz sem esforço extra:** resolve sem exigir que eu lance gastos ou abra aplicativos todo dia.
-
-A harpia (*Harpia harpyja*, também chamada de gavião-real) é uma das maiores e mais fortes águias do mundo e vive nas florestas do Brasil e das Américas. *Aerie*, em inglês, é o ninho de uma ave de rapina.
+Curiosidade: o nome vem da harpia, a ave de que eu mais gosto.
 
 ---
 
@@ -69,7 +59,7 @@ Funciona com qualquer plataforma de assistente de IA que aceite instruções e s
 │   ├── 05-caixinhas-no-dia-do-salario.md
 │   ├── 06-custos-sazonais.md
 │   └── 07-resumo-para-parceiro.md
-└── docs/                           ← arquivo: desenho do sistema que não será construído
+└── docs/                           ← arquivo: desenho do sistema original
 ```
 
 ---

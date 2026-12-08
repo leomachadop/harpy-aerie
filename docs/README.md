@@ -1,8 +1,8 @@
-# Arquivo: desenho do sistema que não será construído
+# Arquivo: desenho do sistema original
 
 > 🗄️ **Histórico.** Esta pasta guarda o desenho original do Harpy Aerie como um **sistema próprio** (Python, MongoDB, AWS, Telegram), escrito em inglês em agosto de 2026.
 >
-> Esse sistema **nunca vai existir**. O foco do projeto mudou: o Aerie agora é um **bot**, ou seja, um conjunto de instruções para um assistente de IA. As instruções vivas estão na [raiz do repositório](../README.md).
+> O foco do projeto mudou: o Aerie agora é um projeto pessoal de aprendizado, testes e uso próprio, ou seja, um conjunto de instruções para um bot. As instruções vivas estão na [raiz do repositório](../README.md).
 
 Os documentos abaixo não foram alterados e ficam aqui como referência de ideias e decisões.
 
