@@ -22,9 +22,15 @@ Este repositório nasceu como o desenho de um sistema próprio (Python, AWS, Tel
 
 ## Por que harpia?
 
-> *"Harpia é porque a águia mais poderosa e incrível do planeta."* — Leo
+Eu amo a harpia. Ela é a águia mais poderosa e incrível do planeta, e também um animal extremamente eficaz e eficiente, muito observador e letal.
 
-A harpia (*Harpia harpyja*, também chamada de gavião-real) é uma das maiores e mais fortes águias do mundo e vive nas florestas do Brasil e das Américas. É essa a força que o nome quer emprestar ao bot. *Aerie*, em inglês, é o ninho de uma ave de rapina.
+É assim que eu quero que o bot seja:
+
+- **Observador:** olha os números com calma e só mostra o que eu pedi para ver.
+- **Preciso:** age no ponto certo, no momento certo, sem desperdício.
+- **Eficaz sem esforço extra:** resolve sem exigir que eu lance gastos ou abra aplicativos todo dia.
+
+A harpia (*Harpia harpyja*, também chamada de gavião-real) é uma das maiores e mais fortes águias do mundo e vive nas florestas do Brasil e das Américas. *Aerie*, em inglês, é o ninho de uma ave de rapina.
 
 ---
 
